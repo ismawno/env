@@ -32,6 +32,7 @@ in
     fzf
     gdu
     ghostty
+    google-chrome
     grim
     htop
     hwloc

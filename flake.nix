@@ -37,6 +37,7 @@
         "nvidia-settings"
         "discord"
         "obsidian"
+        "google-chrome"
       ];
       mkUserModule =
         { host, user }:

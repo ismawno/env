@@ -21,6 +21,14 @@ let
     path = "${config.home.homeDirectory}/nvim";
     url = "https://github.com/ismawno/nvim";
   };
+  # Pinned manifest only while it is newer than nixpkgs, then nixpkgs takes over; refresh with
+  # curl -fsSL https://downloads.claude.ai/claude-code-releases/$(curl -fsSL https://downloads.claude.ai/claude-code-releases/latest)/manifest.zst.json -o users/maddev/modules/claude-code-manifest.json
+  claudeManifest = lib.importJSON ./modules/claude-code-manifest.json;
+  claudeCode =
+    if lib.versionOlder pkgs-unstable.claude-code.version claudeManifest.version then
+      pkgs-unstable.claude-code.override { manifest = claudeManifest; }
+    else
+      pkgs-unstable.claude-code;
 in
 {
   imports = [
@@ -45,7 +53,7 @@ in
       ) >/dev/null 2>&1 </dev/null &
     '')
 
-    pkgs-unstable.claude-code
+    claudeCode
     syncthing
     obsidian
 
@@ -91,7 +99,7 @@ in
     nwg-look
     polkit_gnome
 
-    inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
+    # Zen itself comes from ./modules/zen.nix, which wraps it with the extension policies.
     ghostty
     mpv
     playerctl

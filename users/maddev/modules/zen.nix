@@ -3,6 +3,7 @@
   config,
   lib,
   pkgs,
+  inputs,
   ...
 }:
 
@@ -17,6 +18,13 @@ let
         shared
         (pkgs.writeText "zen-user-host.js" "\n// Host-specific overrides.\n${cfg.extraPrefs}")
       ];
+  # Extension id = AMO slug. Policy force_installed: a profile without them fetches AMO's latest, and they can't be removed or disabled from about:addons.
+  extensions = {
+    "uBlock0@raymondhill.net" = "ublock-origin";
+    "jid1-MnnxcxisBPnSXQ@jetpack" = "privacy-badger17";
+    "gdpr@cavi.au.dk" = "consent-o-matic";
+    "CanvasBlocker@kkapsner.de" = "canvasblocker";
+  };
 in
 {
   options.mad.zen.extraPrefs = lib.mkOption {
@@ -32,6 +40,16 @@ in
     example = "/home/me/.local/state/look/theme/zen.css";
     description = "A path each profile's chrome/userChrome.css links to; Zen reads it at its start.";
   };
+
+  # No "*" entry, so extensions added by hand stay allowed.
+  config.home.packages = [
+    (inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default.override {
+      extraPolicies.ExtensionSettings = lib.mapAttrs (_: slug: {
+        installation_mode = "force_installed";
+        install_url = "https://addons.mozilla.org/firefox/downloads/latest/${slug}/latest.xpi";
+      }) extensions;
+    })
+  ];
 
   # Zen announces DesktopEntry "zen" over MPRIS but ships zen-beta.desktop, so media widgets found no icon.
   config.xdg.dataFile."applications/zen.desktop".text = ''

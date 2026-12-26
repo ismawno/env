@@ -29,12 +29,12 @@
   boot.loader.grub.useOSProber = true;
 
   fileSystems."/" = {
-    device = "/dev/mapper/luks-97ecaa56-8644-4fb6-b919-907a7da2cd6d";
+    device = "/dev/disk/by-uuid/f76fff50-2c94-4d3a-8e27-a219ce029067";
     fsType = "ext4";
   };
 
-  boot.initrd.luks.devices."luks-97ecaa56-8644-4fb6-b919-907a7da2cd6d".device =
-    "/dev/disk/by-uuid/97ecaa56-8644-4fb6-b919-907a7da2cd6d";
+  boot.initrd.luks.devices."luks-35503680-1e60-4146-bc02-51f233041dd0".device =
+    "/dev/disk/by-uuid/35503680-1e60-4146-bc02-51f233041dd0";
 
   fileSystems."/boot" = {
     device = "/dev/disk/by-uuid/64B8-B987";

@@ -43,6 +43,7 @@
   swapDevices = [ ];
 
   networking.hostName = "nomad";
+  networking.firewall.allowedUDPPorts = [ 25710 ]; # sadbox: friends join a game hosted here
 
   services.tailscale.enable = true;
   services.syncthing = {

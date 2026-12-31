@@ -48,6 +48,8 @@
   swapDevices = [ ];
 
   networking.hostName = "razor";
+  # sadbox: co-op games hosted on this computer
+  networking.firewall.allowedUDPPorts = [ 25710 ];
   services.xserver.videoDrivers = [ "nvidia" ];
   hardware.nvidia.modesetting.enable = true;
   hardware.nvidia.open = false;

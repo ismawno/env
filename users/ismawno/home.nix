@@ -124,7 +124,10 @@ in
     ".config/zsh/.zshrc".source = "${dotfiles}/zsh/.zshrc";
     ".config/starship.toml".source = "${dotfiles}/starship/.config/starship.toml";
     ".config/nvim".source = inputs.nvim;
-    ".config/hypr/hyprland.conf".source = "${dotfiles}/hyprland/.config/hypr/hyprland.conf";
+    ".config/hypr/hyprland.lua" = {
+      source = "${dotfiles}/hyprland/.config/hypr/hyprland.lua";
+      force = true; # Hyprland writes a default one here when it finds none
+    };
     ".config/hypr/hyprpaper.conf".source = "${dotfiles}/hyprland/.config/hypr/hyprpaper.conf";
     ".config/hypr/mocha.conf".source = "${dotfiles}/hyprland/.config/hypr/mocha.conf";
     ".config/ghostty".source = "${dotfiles}/ghostty/.config/ghostty";
